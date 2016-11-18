@@ -17,7 +17,9 @@ $ jxsjam input.json
                 "props": {
                     "children": ["someFolder/AnotherComponent"]
                 }
-            }
+            },
+            "pureRender": true,
+            "redux": true
         },
         "someFolder/AnotherComponent": {
             "component": {
@@ -25,12 +27,14 @@ $ jxsjam input.json
                 "props": {
                     "children": ["someFolder/YetAnotherComponent"]
                 }
-            }
+            },
+            "pureRender": true
         },
         "someFolder/YetAnotherComponent": {
             "component": {
                 "displayName": "YetAnotherComponent"
-            }
+            },
+            "stateless": true
         }
     },
     "config": {
@@ -58,6 +62,7 @@ src/
 **AnotherComponent.jsx**
 ```
 import React from 'react'
+import PureRenderDecorator from 'pure-render-decorator'
 import YetAnotherComponent from '../someFolder/YetAnotherComponent'
 
 class AnotherComponent extends React.Component {
@@ -80,6 +85,8 @@ class AnotherComponent extends React.Component {
 AnotherComponent.propTypes = {}
 AnotherComponent.defaultProps = {}
 
+AnotherComponent = PureRenderDecorator(AnotherComponent) || AnotherComponent
+
 export default AnotherComponent
 ```
 
@@ -87,20 +94,12 @@ export default AnotherComponent
 ```
 import React from 'react'
 
-class YetAnotherComponent extends React.Component {
-    constructor(props) {
-        super(props);
-        this.displayName = YetAnotherComponent
-        this.state = {}
-    }
-
-    render() {
-        return (
-            <div className="YetAnotherComponent">
-                YetAnotherComponent
-            </div>
-        )
-    }
+let YetAnotherComponent = (props) => {
+    return (
+        <div className="YetAnotherComponent">
+            YetAnotherComponent
+        </div>
+    )
 }
 
 YetAnotherComponent.propTypes = {}
@@ -112,6 +111,8 @@ export default YetAnotherComponent
 **MyComponent**
 ```
 import React from 'react'
+import PureRenderDecorator from 'pure-render-decorator'
+import { connect } from 'react-redux'
 import AnotherComponent from '../../someFolder/AnotherComponent'
 
 class MyComponent extends React.Component {
@@ -134,7 +135,13 @@ class MyComponent extends React.Component {
 MyComponent.propTypes = {}
 MyComponent.defaultProps = {}
 
-export default MyComponent
+MyComponent = PureRenderDecorator(MyComponent) || MyComponent
+
+function mapStateToProps(state) {
+    return {}
+}
+
+export default connect(mapStateToProps)(MyComponent)
 ```
 
 ##### Available variables passed to the template file
