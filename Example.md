@@ -144,7 +144,7 @@ function mapStateToProps(state) {
 export default connect(mapStateToProps)(MyComponent)
 ```
 
-##### Available variables passed to the template file
+##### Available variables passed to the template file for `MyComponent`
 ```json
 {
     "config": {
@@ -164,7 +164,8 @@ export default connect(mapStateToProps)(MyComponent)
                             "someFolder/YetAnotherComponent"
                         ]
                     }
-                }
+                },
+                "pureRender": true
             },
             "importComponent": "import AnotherComponent from '../../someFolder/AnotherComponent'",
             "renderComponent": "<AnotherComponent />"
@@ -184,7 +185,9 @@ export default connect(mapStateToProps)(MyComponent)
                         "someFolder/AnotherComponent"
                     ]
                 }
-            }
+            },
+            "pureRender": true,
+            "redux": true
         },
         "someFolder/AnotherComponent": {
             "component": {
@@ -194,12 +197,14 @@ export default connect(mapStateToProps)(MyComponent)
                         "someFolder/YetAnotherComponent"
                     ]
                 }
-            }
+            },
+            "pureRender": true
         },
         "someFolder/YetAnotherComponent": {
             "component": {
                 "displayName": "YetAnotherComponent"
-            }
+            },
+            "stateless": true
         }
     },
     "component": {
@@ -215,7 +220,10 @@ export default connect(mapStateToProps)(MyComponent)
             ]
         }
     },
-    "meta": {},
+    "meta": {
+        "pureRender": true,
+        "redux": true
+    },
     "context": {}
 }
 ```
