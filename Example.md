@@ -1,9 +1,9 @@
-```
+```bash
 $ jxsjam input.json
 ```
 
 #### Example `input.json`
-```
+```json
 {
     "components": {
         "someModule/components/MyComponent": {
@@ -39,33 +39,9 @@ $ jxsjam input.json
 }
 ```
 
-#### The built-in template
-```
-import React from 'react'<% if (!!locals.children) { Object.keys(children).forEach(function(childComponent) { %>
-<%- children[childComponent].importComponent %><% }) } %>
+#### Using the built-in template
+Found in [/templates/component.jsx](https://github.com/jsxjam/jsxjam-cli/blob/master/templates/component.jsx)
 
-class <%= componentName %> extends React.Component {
-    constructor(props) {
-        super(props);
-        this.displayName = <%= component.displayName %>
-        this.state = <%- JSON.stringify(component.state) %>
-    }
-
-    render() {
-        return (
-            <div className="<%= componentName %>">
-                <%= componentName %><% if (!!locals.children) { Object.keys(children).forEach(function(childComponent) { %>
-                <%- children[childComponent].renderComponent %><% }) } %>
-            </div>
-        )
-    }
-}
-
-<%= componentName %>.propTypes = <%- JSON.stringify(component.propTypes) %>
-<%= componentName %>.defaultProps = <%- JSON.stringify(component.defaultProps) %>
-
-export default <%= componentName %>
-```
 
 #### Output
 ```
@@ -159,4 +135,80 @@ MyComponent.propTypes = {}
 MyComponent.defaultProps = {}
 
 export default MyComponent
+```
+
+##### Available variables passed to the template file
+```json
+{
+    "config": {
+        "baseDir": "src/scripts",
+        "output": "/www",
+        "template": "/www/_repos/jsxjam/jsxjam-cli/templates/component.jsx"
+    },
+    "componentName": "MyComponent",
+    "componentPath": "someModule/components/MyComponent",
+    "children": {
+        "someFolder/AnotherComponent": {
+            "component": {
+                "component": {
+                    "displayName": "AnotherComponent",
+                    "props": {
+                        "children": [
+                            "someFolder/YetAnotherComponent"
+                        ]
+                    }
+                }
+            },
+            "importComponent": "import AnotherComponent from '../../someFolder/AnotherComponent'",
+            "renderComponent": "<AnotherComponent />"
+        }
+    },
+    "components": {
+        "someModule/components/MyComponent": {
+            "component": {
+                "displayName": "MyComponent",
+                "state": {
+                    "test": 1
+                },
+                "defaultProps": {},
+                "propTypes": {},
+                "props": {
+                    "children": [
+                        "someFolder/AnotherComponent"
+                    ]
+                }
+            }
+        },
+        "someFolder/AnotherComponent": {
+            "component": {
+                "displayName": "AnotherComponent",
+                "props": {
+                    "children": [
+                        "someFolder/YetAnotherComponent"
+                    ]
+                }
+            }
+        },
+        "someFolder/YetAnotherComponent": {
+            "component": {
+                "displayName": "YetAnotherComponent"
+            }
+        }
+    },
+    "component": {
+        "displayName": "MyComponent",
+        "state": {
+            "test": 1
+        },
+        "defaultProps": {},
+        "propTypes": {},
+        "props": {
+            "children": [
+                "someFolder/AnotherComponent"
+            ]
+        }
+    },
+    "meta": {},
+    "context": {}
+}
 ```
